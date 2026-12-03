@@ -1,0 +1,14 @@
+MERIDIAN ATHLETIC WORKS — IMAGE-ONLY UPDATE
+
+Requested product references:
+- MAW-FS-102 — Match & Academy Football Shorts
+- MAW-HD-401 — Heavyweight Brushed Fleece Hoodie
+- MAW-GY-501 — Studio Performance Gym Apparel
+
+The three product image references were replaced with neutral textile/manufacturing imagery already referenced in the project:
+- MAW-FS-102: Pexels image 6580017 (fabric swatches)
+- MAW-HD-401: Pexels image 5504037 (fabric texture)
+- MAW-GY-501: Pexels image 4614203 (fabric rolls)
+
+No other product data, product IDs, layout, customization code, or flipbook code was intentionally changed.
+This is an image-reference replacement only. Remote images have not been downloaded or visually inspected in this environment; verify the rendered photos in the browser before publishing.

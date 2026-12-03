@@ -1,0 +1,33 @@
+MERIDIAN ATHLETIC WORKS — REPAIR CHANGELOG
+
+Round 1 — Flipbook
+- Kept the existing 500ms long-press/drag threshold.
+- Removed the upper time limit from the custom swipe recognizer. A swipe is now accepted when it exceeds the horizontal distance threshold, stays within the vertical tolerance, and the page-flip controller remains in the read state.
+- Preserved the portrait-aware flipPrev coordinate adjustment already present in the supplied ZIP.
+- Needs real browser/device verification for click, drag, swipe, previous/next, and page boundaries.
+
+Round 2 — Responsive layout and trust
+- Hero: removed the redundant second supporting paragraph, increased spacing, and made the CTAs stack on narrow screens.
+- Product cards: stack Explore Product and Customize actions on mobile; return to a row at sm and above.
+- About: added minimum mobile sizing to the manufacturing image and specification panel.
+- Customization: reserved more mobile header space above the garment and increased the mobile preview stage height; desktop stage proportions retained.
+- Certifications: replaced unverified GOTS/ISO claims with clearly marked demonstration placeholders and explanatory copy.
+
+Not changed because visual evidence was insufficient
+- Product image replacement / alleged duplicate cover images. Numeric image IDs differ, but that alone does not prove the rendered photographs are distinct or identify the correct replacement.
+- Replacing the specific women’s images. The ZIP does not identify which image references correspond to the screenshots, and changing images blindly risks damaging the original art direction.
+- No custom cursor or hero scroll indicator was found in the inspected source. The back-to-top progress ring is retained because it is a separate navigation aid.
+
+Build status
+- npm ci was attempted but timed out in this environment.
+- Production build and browser/device testing remain unverified. Do not deploy until those checks pass.
+- Added short-tap page interaction on the page surface (excluding links/buttons), using the library's own coordinate-aware flip method.
+- Prevented the custom swipe recognizer from firing once the library has entered its touch/drag path, avoiding competing gesture handlers.
+
+
+ROUND 3 — PRODUCT IMAGE REPLACEMENTS
+- MAW-FS-102: replaced the previous product image with a Pexels photo featuring a male sportswear model (Pexels photo 16701760).
+- MAW-HD-401: replaced the previous product image with a Pexels photo featuring a male model in a hoodie (Pexels photo 6311600).
+- MAW-GY-501: replaced the previous product image with a Pexels photo featuring a male model in gym apparel (Pexels photo 15917309).
+- Product names, descriptions, technical specifications, product IDs, and customization mappings were not changed.
+- Images are referenced through the existing Pexels URL helper. Visual rendering still needs browser/device verification.
