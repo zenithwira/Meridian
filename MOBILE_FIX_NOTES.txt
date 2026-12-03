@@ -1,6 +1,0 @@
-Meridian mobile fixes
-
-1. Flipbook: corrected the portrait-mode flipPrev starting coordinate to use the book's left offset consistently.
-2. Customization: on narrow screens, reserved a dedicated top metadata band and increased the stage height so the garment preview has its own space. Desktop layout is retained through sm: responsive classes.
-
-Please run npm install and npm run build before deploying. Test forward/back buttons, swipe/drag, thumbnails, and customization on a real phone.
