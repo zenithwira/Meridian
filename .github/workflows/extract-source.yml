@@ -1,5 +1,5 @@
 
-name: Extract Meridian Website Source
+name: Extract Meridian Website ZIP
 
 on:
   workflow_dispatch:
@@ -8,21 +8,22 @@ permissions:
   contents: write
 
 jobs:
-  extract:
+  extract-and-update:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract website source
+      - name: Extract website ZIP
         run: |
-          mkdir -p /tmp/meridian-source
-          unzip -q meridian.zip -d /tmp/meridian-source
+          unzip -q meridian.zip -d /tmp/meridian-update
 
-          cp -a /tmp/meridian-source/meridian_work/. .
+      - name: Copy website files
+        run: |
+          cp -a /tmp/meridian-update/meridian_work_fixed/. .
 
-      - name: Commit extracted files
+      - name: Commit updated website
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -32,6 +33,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Extract final Meridian website source"
+            git commit -m "Update Meridian website navigation"
             git push
           fi
