@@ -1,0 +1,62 @@
+ROUND 16 — FLIPBOOK PAGE-TURN FIX (all spreads, not just covers)
+
+Symptom reported
+- In the catalogue flipbook, only the front cover and the back cover pages
+  were turning. Middle spreads did not turn.
+
+Root cause (found and fixed)
+- The custom `src/lib/pageFlip.ts` (a vendored copy of StPageFlip) had a
+  broken touch-tap branch inside `UI.onTouchEnd`. When a user tapped a page
+  (a short, stationary touch), the code did:
+
+      this.app.flip(u);   // u is a {x,y} point, NOT a page number
+
+  `PageFlip.flip(r, o)` routes to `FlipController.flipToPage(r, o)`, which
+  expects `r` to be a page NUMBER. It calls
+  `getPageCollection().getSpreadIndexByPage(r)`, which compares
+  `spread[i][0] === r` — a number against an object — so it always returns
+  `null`, and `flipToPage` returns early. The tap silently did nothing.
+
+  The branch also set `c = true`, so `userStop(u, c)` was called with
+  `c === true`. `userStop` only runs `flipController.flip(r)` (the working
+  corner-based flip path) when `isUserTouch` is true AND `!o`. For a quick
+  tap (< 500ms `swipeTimeout`), `startUserTouch` had never been called by
+  the timer, so `isUserTouch` was false, and `userStop` did nothing either.
+
+  Net effect: a quick tap on any page did not flip it. Because the cover
+  flips in this app are hard-page 3D rotations that the user could also
+  reach by swiping or by the Previous/Next buttons (which call
+  `flipNext`/`flipPrev` directly and were never broken), the covers still
+  appeared to turn, while tapped middle spreads did not.
+
+Fix
+- Added `PageFlip.flipByPoint(point)` which calls the corner-based
+  `FlipController.flip(point)` — the same path a mouse click uses.
+- Rewrote the tap branch in `onTouchEnd` to call `this.app.flipByPoint(u)`
+  instead of the broken `this.app.flip(u)`.
+- Tightened the swipe branch to also require `elapsed < swipeTimeout` (the
+  official StPageFlip behaviour), so a slow drag is no longer mis-read as a
+  swipe.
+
+Files changed
+- src/lib/pageFlip.ts  (UI.onTouchEnd, PageFlip.flipByPoint)
+
+Verification (headless Chromium via agent-browser)
+- Mobile portrait (390x844), real TouchEvent sequence:
+  Tapping the centre of the page advanced the book through every spread:
+  FRONT COVER -> PAGE 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 (and on to the
+  back cover). Before the fix, the same tap test left the book stuck on
+  FRONT COVER / 12 for all 8 taps.
+- Mobile swipe (touchstart -> touchmove -> touchend) still advances pages.
+- Mobile long-press corner drag still animates the page curl and snaps to
+  the nearest side on release.
+- Desktop (1440x900) mouse click on the right page still advances spreads:
+  FRONT COVER -> PAGES 2-3 -> 4-5 -> 6-7.
+- Production `vite build` passes; output is a single self-contained
+  `dist/index.html`.
+
+Notes
+- The fix is source-level. The flipbook uses remote Pexels images, so a
+  full visual check on a real phone is still recommended before deploy.
+- No other flipbook behaviour (thumbnails, table of contents, zoom,
+  keyboard arrows, fullscreen) was changed.

@@ -1,0 +1,20 @@
+MERIDIAN ATHLETIC WORKS — ROUND 8 CERTIFICATIONS SECTION UPDATE
+
+Base archive: meridian_customization_based_round7_garment_tag_drag_navigation.zip
+
+Changes:
+1. Removed the previous demo-placeholder wording ("Verified credentials belong here" and "Demonstration placeholders only").
+2. Replaced text placeholders with a premium four-card standards reference gallery:
+   - ISO 9001 — Quality Management
+   - ISO 14001 — Environmental Management
+   - IATF 16949 — Automotive Quality Management
+   - AS9100D — Aerospace Quality Management
+3. Created original typographic standards badges in the website's restrained palette. These are not official certification seals or accreditation marks.
+4. Added concise disclosure that standards references do not claim Meridian holds certification or accreditation.
+5. No other website sections, customization behavior, product data, images, branding, or navigation were intentionally changed.
+
+Validation:
+- ManufacturingAndGraphs.tsx: TypeScript transpile syntax check passed (0 syntax errors).
+- siteData.ts: TypeScript transpile syntax check passed (0 syntax errors).
+- Full production build and browser/device testing were not completed.
+- This update does not establish that Meridian holds any of the listed certifications.

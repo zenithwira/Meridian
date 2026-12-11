@@ -1,0 +1,22 @@
+ROUND 18 — LOGO DETAIL + GYM/FITNESS IMAGE MATCHING
+
+Changes:
+- Removed only the separate brown quadrilateral path at the end of the white slash from the canonical Meridian logo SVG.
+- Kept the gold M, white slash, wordmark, typography, proportions, and colors unchanged.
+- The header and footer use the shared BrandLogo component, so both now use the corrected canonical SVG.
+- Updated the Gym & Fitness flipbook product imagery with distinct, locally bundled generated images:
+  * Sculpted High-Rise Legging — male compression-legging studio photo.
+  * Athletic Drop-Hem Gym Tee — male strength-training tee photo.
+  * Supportive Studio Sports Bra — product-only flat lay, no model.
+  * 2-in-1 Conditioning Short — male runner in training shorts.
+  * Full-Zip Studio Hoodie — male athlete wearing a full-zip hoodie.
+  * Performance Training Tank — male thermal training top image pending more exact tank-specific photography; do not claim this image is an exact tank match.
+- Updated main Gym Apparel and Compression Wear product cards to use the corresponding local image assets.
+- Changed pexelsUrl to accept either a Pexels numeric ID or a local public asset path, retaining existing behavior for all other products.
+- Updated the Gym & Fitness cover and editorial image IDs to training imagery rather than the prior female campaign imagery.
+- Copied updated logo, favicon, and local images into dist static assets where present.
+
+Validation:
+- ZIP integrity check passed.
+- TypeScript check confirms no remaining image-source type errors in siteData.ts. Full TS/JSX typecheck and production build were not completed because node_modules are absent; React type/module resolution errors remain expected.
+- No browser/device visual test was performed.

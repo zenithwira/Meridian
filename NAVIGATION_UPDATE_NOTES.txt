@@ -1,0 +1,10 @@
+MERIDIAN DESKTOP NAVIGATION UPDATE
+
+- Desktop header uses a compact primary navigation: About, Products, Catalogues, Manufacturing, Customization, More, Contact (Request a Quote remains the call-to-action).
+- More dropdown contains From Brief to Box, Quality, Certifications, and Buyer Experience.
+- Mobile menu and footer retain the complete navigation list.
+- Full navigation list is ordered to reflect the actual page sequence: Home, About, Products, Catalogues, Manufacturing, Customization, From Brief to Box, Quality, Certifications, Buyer Experience, Contact.
+- Active-section tracking now observes every navigation destination, including the sections inside More.
+
+
+Follow-up update: Removed Production Insights from all navigation arrays (desktop More, mobile menu, and footer). The actual Production Insights page section remains on the website; only its menu links were removed.

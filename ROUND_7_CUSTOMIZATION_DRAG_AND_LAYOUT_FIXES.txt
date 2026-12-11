@@ -1,0 +1,14 @@
+MERIDIAN ATHLETIC WORKS — ROUND 7 CUSTOMIZATION UPDATE
+
+Base archive: meridian_customization_based_round6_logo_update.zip
+
+Changes in this update:
+1. Sports-bra geometry: added a neckline trim that follows the actual neckline; retained the lower hem band as part of the garment panel rather than treating it as the collar.
+2. Hang tag: moved the tag and tether onto product-specific garment attachment points. For sports bras it attaches at the upper strap/neckline area; for tops it attaches near the collar seam; for shorts/leggings it attaches near the waistband.
+3. Customization step navigation: constrained the navigation to the available panel width, enabled horizontal touch/trackpad scrolling, and automatically scrolls the active step into view when changing steps. The right-hand panel and grid item can shrink without clipping the navigation.
+4. Direct manipulation: logo remains draggable. Player name, front/back numbers, shorts number, initials, and custom chest text can now also be dragged on the garment preview. Their positions update in the live preview and Reset restores defaults.
+
+Validation:
+- Modified TSX file passed TypeScript transpile syntax diagnostics (0 diagnostics).
+- Full dependency installation/build was not completed in this environment; npm ci timed out.
+- No browser/device interaction test or Vercel deployment was performed. Please test sports-bra tag/collar placement, desktop step navigation, and dragging in the deployed preview before production release.

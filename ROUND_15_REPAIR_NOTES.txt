@@ -1,0 +1,15 @@
+ROUND 15 — PAGE TURN, CUSTOMIZATION AND FOOTER REPAIR
+
+Based on the exact Round 14 ZIP.
+
+Changes:
+1. Forward page-turn trigger now uses the measured right edge of the rendered book in viewport coordinates. The prior convertToGlobal call was removed because the renderer's conversion depends on the current direction and could map the synthetic point to the wrong side after a backward turn. Backward logic was not changed.
+2. Fresh app startup disables browser scroll restoration, resets the viewport to the top, and clears a stale #customise fragment. This prevents the website reopening at the customization section due to a previous fragment or restored scroll.
+3. Removed Meridian Monogram from the available crest preset list. Club Shield FC is now first and is the default/reset selection. Other crest choices remain.
+4. Crest choices now form a horizontally scrollable, touch-friendly strip. Existing SVG drag handlers for logo and personalization elements were retained; logo dragging now prevents default selection and resets cleanly on pointer cancellation.
+5. Footer product-category and manufacturing-capability links now open pre-addressed email enquiries rather than repeatedly jumping to the same product/capabilities section. Main footer navigation remains in-page navigation by design; catalogue links continue opening the catalogue modal.
+
+Validation:
+- Source changes inspected.
+- ZIP archive integrity must be checked after packaging.
+- Production build/browser interaction testing remains required; no claim of browser-confirmed flip animation is made.

@@ -1,0 +1,19 @@
+Customization section update
+
+Changes made:
+- Removed the 45, 90, 135, 225, 270 and 315 degree view options and the old 360-degree rotation control.
+- The only available garment views are Front View (0 degrees) and Back View (180 degrees).
+- Removed automatic rotation and drag-to-rotate behavior so the preview cannot enter an unsupported angle.
+- Reworked the preview stage into a dedicated garment area and a separate front/back control panel.
+- Increased the mobile preview stage height and reserved space below the garment for the controls and configuration reference.
+- Updated the customization introduction to describe front/back previews rather than 360-degree viewing.
+
+Only these source files were changed:
+- src/components/CustomizationStudio.tsx
+- src/data/siteData.ts
+
+No product image data, product IDs, flipbook files, or other sections were intentionally changed.
+
+Validation:
+- ZIP structure checked.
+- Full dependency install/build and browser/device visual testing were not completed in this environment.

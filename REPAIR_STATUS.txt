@@ -1,0 +1,62 @@
+MERIDIAN ATHLETIC WORKS — FINAL SOURCE HANDOFF
+Scope: hero banner through product, manufacturing/graph, catalogue-preview and customization sections.
+
+SOURCE-LEVEL REPAIRS PRESENT
+1. Hero banner
+- Removed the redundant second supporting paragraph.
+- Increased separation around the supporting copy and CTA row.
+- Kept the original hero image and headline.
+- CTAs stack vertically on narrow screens and sit in a row at wider widths.
+
+2. Product collection
+- Product cards remain a two-column grid on mobile.
+- Explore Product and Customize actions stack at full width on narrow screens to prevent overlap.
+- Product image references updated for:
+  MAW-FS-102 -> Pexels photo 16701760
+  MAW-HD-401 -> Pexels photo 6311600
+  MAW-GY-501 -> Pexels photo 15917309
+- Product names, descriptions, specifications, IDs and customizer mappings retained.
+
+3. About / Made to specification
+- Mobile image has a minimum height and retains its aspect ratio.
+- The specification text panel has a minimum mobile height and stacks beneath the image.
+- Desktop layout remains responsive at the sm breakpoint and above.
+
+4. Manufacturing, charts and trust signals
+- Unverified GOTS / ISO claims replaced with clearly labelled demonstration placeholders.
+- Existing chart titles, meaningful labels and interactive tooltips retained.
+- No custom cursor, hero scroll indicator, primary-nav underline animation, or cursor-follow Request a Quote effect was found in the inspected source; none was added.
+- The back-to-top progress ring is a separate navigation control and was retained.
+
+5. Catalogue cards
+- Catalogue library remains two columns on mobile and expands at larger breakpoints.
+
+6. Customization studio
+- Mobile preview stage height increased.
+- Garment preview starts lower in the stage to reserve a top metadata band and reduce text/garment collision.
+- Existing 360-degree angle controls, front/back view, fabric, colour, pattern, fit/size, player name/number, initials/phrase, font/colour, logo upload and logo placement controls were preserved.
+- Existing customization controls were not redesigned.
+
+VALIDATION COMPLETED
+- ZIP archive is structurally valid.
+- 12 TypeScript/TSX/config source files passed syntax transpilation with zero syntax diagnostics.
+- Product image numeric references are unique within the product collection.
+- Source-level responsive classes and target product IDs were inspected.
+
+VALIDATION NOT COMPLETED — DO NOT CLAIM OTHERWISE
+- Production build could not run: Vite dependencies are not installed; npm ci did not complete in this environment.
+- Remote Pexels images could not be fetched here, so the three photos have not been visually confirmed in a rendered browser.
+- No browser-based desktop or real-phone testing was possible.
+- Flipbook click, Previous/Next, swipe and drag behaviour still requires actual browser/device testing.
+- No deployment was performed.
+
+IMPORTANT
+This is the final revised source package for the requested repair pass, not a production-build-verified or live-deployed release. Run `npm ci` and `npm run build`, then visually inspect the site on desktop and a real phone before deploying. Do not present demo certifications, contact details or operating claims as verified company facts.
+
+
+ROUND 14 — DESKTOP FORWARD PAGE-TURN INVESTIGATION
+- Reworked the forward-turn trigger to derive its synthetic click point from the right page's local coordinates and convert it through the renderer's coordinate transform.
+- This avoids manually composing the book's left offset and two-page width, which can become fragile when the host is centred/scaled or switches orientation.
+- Forward turns now start from the lower-right corner by default; callers can still request the upper corner explicitly.
+- Backward-turn implementation was left unchanged.
+- Validation: source-level change inspected; ZIP integrity checked after packaging. A browser/device animation test and production build were not possible in this environment because npm dependencies are not cached (offline npm ci fails).

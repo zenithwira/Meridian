@@ -1,0 +1,64 @@
+ROUND 17 — ROUTING, CUSTOMIZATION SCROLL/DRAG, FOOTER LINKS, TABLE CLEANUP
+
+1. ROUTING — site now opens on the hero banner, not the customization section.
+   Root cause: the customization step strip ran
+   `stepButtonRefs.current[step]?.scrollIntoView({ block: "nearest" })`
+   on mount. `block: "nearest"` scrolls the whole page vertically to reveal
+   the step button, which dragged a fresh visitor down to #customise.
+   Fix: replaced that with a horizontal-only `nav.scrollTo({ left })` on the
+   step strip container, so the page is never scrolled vertically by it.
+   `src/main.tsx` also now disables scroll restoration and force-resets to
+   the top on a fresh (no-hash) load, while preserving intentional deep links.
+
+2. CUSTOMIZATION STEP NAV — every step is now reachable on desktop.
+   The step strip used `no-scrollbar`, which hid the scrollbar, so steps past
+   the viewport (Logo & Branding, Personalise, Size & Fit) could not be
+   scrolled to. Fix:
+   - Switched the strip to a visible `thin-scroll` track.
+   - Added ‹ / › scroll-arrow buttons on desktop that nudge the strip.
+   - Added a wheel handler that converts vertical wheel scroll into
+     horizontal strip scroll.
+   - Clicking a step centers it horizontally inside the strip.
+
+3. CUSTOMIZATION DRAG — logo and personalisation elements are now draggable.
+   Fix:
+   - Pointer capture is now released on pointer up (previously leaked).
+   - Wider invisible hit rectangles were added behind every draggable
+     text element (phrase, front/shorts/back number, initials, player name)
+     and around the logo badge, so they are easy to grab with a mouse.
+   - Text nodes are marked `pointerEvents:none` so the hit rect receives the
+     pointer, and the SVG root handles move/up consistently.
+   Verified: the logo badge moved from translate(248,146) to
+   translate(149,130) under a simulated pointer drag.
+
+4. FOOTER LINKS — the footer Navigation column now opens each section in a
+   new tab instead of just scrolling to it.
+   - `target="_blank"`, `rel="noopener"`, full `pathname + #hash` hrefs.
+   - Added a small ↗ indicator so the "opens" behaviour is visible.
+   Other footer actions (Request a Quote CTA, mailto product/capability
+   enquiries, View/CSV catalogue buttons, email) were left as-is because they
+   already "open" (email client, flipbook modal).
+
+5. PRODUCT TABLE — removed the unnecessary option chips and details.
+   - The desktop spec table and the mobile spec cards no longer render the
+     `p.options` tag chips under the Decoration column; only the concise
+     `printing · embroidery` text remains.
+   - The flipbook product entry no longer renders the `p.desc` paragraph
+     (the "Lightweight interlock-knit jersey ..." descriptions), keeping the
+     product name plus the Material / Print / Custom spec rows.
+
+FILES CHANGED
+- src/main.tsx
+- src/components/CustomizationStudio.tsx
+- src/components/BuyerAndQuote.tsx
+- src/components/FlipbookLibrary.tsx
+
+VERIFICATION (headless Chromium via agent-browser against the rebuilt dist)
+- Fresh load: scrollY 0, hash "", hero #top at top of viewport.
+- Step strip: scrollWidth 886 > clientWidth 416 → scrollable; clicking
+  "Size & Fit" activates step 06 and centers it (nav scrollLeft → 470).
+- Logo drag: translate(248 146) → translate(149 130) after pointer drag.
+- Footer: 8 Navigation links carry target="_blank" + rel="noopener" + ↗.
+- Table: 6 rows × 6 columns, hasChips=false; headers unchanged.
+- Flipbook: hasDescPara=false (description paragraphs removed).
+- TypeScript: `tsc --noEmit` passed with no diagnostics.
