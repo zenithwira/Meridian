@@ -1,4 +1,4 @@
-# Meridian Athletic Works — Flipbook Page-Turn Fix
+# Meridian Athletic Works
 
 A website demonstration for Meridian Athletic Works, a sample sportswear manufacturing brand.
 
